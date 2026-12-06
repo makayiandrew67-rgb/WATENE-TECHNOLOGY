@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WATENE TECHNOLOGIES LIMITED : ONLINE STORE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a, #0891b2);
+            background-attachment: fixed;
+            color: white;
+        }
+
+        header {
+            background: #101820;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 27px;
+        }
+        header h1 span {
+            color: #f5a623;
+        }
+        header p {
+            margin: 8px;
+        }
+
+        .search {
+            display: flex;
+            max-width: 1000px;
+            margin: 36px auto;
+        }
+        .search input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+        }
+
+        button {
+            padding: 12px 17px;
+            border: none;
+            color: #111;
+            background: #f5a623;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .search button {
+            border-radius: 0 5px 5px 0;
+        }
+        .cart-btn {
+            background: #dad5ce;
+        }
+
+        nav {
+            background: #e29e2f;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #111;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102331, #31516a);
+            color: aliceblue;
+            padding: 86px 20px;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 14px;
+        }
+        .hero p {
+            margin-bottom: 24px;
+        }
+        .shop-btn {
+            background: #f5a623;
+            color: #101820;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 8px;
+        }
+
+        main {
+            padding: 45px 25px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .product {
+            background: #dad5ce;
+            color: #111;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 12px #000012;
+            transition: transform 0.3s;
+        }
+        .product:hover {
+            transform: perspective(600px) rotateY(8deg);
+        }
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+        }
+        .product h3 {
+            margin: 12px 0;
+            text-transform: capitalize;
+        }
+        .price {
+            color: #a02ca0;
+            font-size: 19px;
+            font-weight: bold;
+            margin: 12px;
+        }
+        .product button {
+            width: 100%;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        .cart-section {
+            background: white;
+            color: #111;
+            padding: 30px;
+            margin: 30px 15px;
+            border-radius: 10px;
+        }
+        .cart-section h2 {
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .cart-item button {
+            padding: 6px 10px;
+            background: #e5e5e5;
+        }
+        .cart-total {
+            margin: 20px 0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .empty {
+            color: #777;
+        }
+
+        footer {
+            background: #101820;
+            color: #ddd;
+            text-align: center;
+            padding: 35px;
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 27px;
+            }
+            nav {
+                gap: 15px;
+            }
+            .products {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .product {
+                padding: 10px;
+            }
+            .product img {
+                height: 130px;
+            }
+            .cart-section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>WATENE TECHNOLOGIES LIMITED <span>BEST KENYAN MARKET</span></h1>
+        <p>YOUR TRUSTED ELECTRONIC AGENT</p>
+
+        <div class="search">
+            <input
+                type="text"
+                id="search"
+                placeholder="search accessories......"
+                oninput="searchProducts()"
+            >
+            <button onclick="searchProducts()">search</button>
+        </div>
+        <button class="cart-btn" onclick="showCart()">cart (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <nav>
+        <a href="#home">home</a>
+        <a href="#products">electronics</a>
+        <a href="#products">accessories</a>
+        <a href="#contact">contact</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <h2>find your perfect quality products here</h2>
+        <p>discover quality earpods and many items at affordable price</p>
+        <a href="#products" class="shop-btn">shop now</a>
+    </section>
+
+    <main>
+        <h2 class="section-title" id="products">our latest products and offers</h2>
+
+        <div class="products" id="product-list"></div>
+    </main>
+
+    <section class="cart-section" id="cart-section">
+        <h2>your shopping cart</h2>
+        <div id="cart-items">
+            <p class="empty">you have not purchased anything</p>
+        </div>
+        <div class="cart-total">total: ksh <span id="cart-total">0</span></div>
+        <button onclick="checkout()">proceed to checkout</button>
+    </section>
+
+    <footer id="contact">
+        <h2>RAILWAYS STORE</h2>
+        <p>
+            QUALITY AND AFFORDABLE PRODUCTS<br>
+            contact us for available services inquiry and orders<br>
+            Call: 0116897784<br>
+            &copy; 2026-2027 railwayaccessories
+        </p>
+    </footer>
+
+    <script>
+        // To add more products, copy a line below, change the id, name, price and image file.
+        // The image name must match the file inside your "images" folder exactly.
+        const products = [
+            { id: 1,  name: "iphone x usb adapter",        price: 1000, image: "images/iphone x usb adapter.jpg" },
+            { id: 2,  name: "galaxy s26",                  price: 500,  image: "images/galaxy s26.jpg" },
+            { id: 3,  name: "kids smart watch",            price: 500,  image: "images/kids smart watch.jpg" },
+            { id: 4,  name: "samsung galaxy A17",          price: 500,  image: "images/samsung galaxy A17.jpg" },
+            { id: 5,  name: "22.5w power bank",            price: 500,  image: "images/22.5w powerbank.jpg" },
+            { id: 6,  name: "hebu all in 1 power bank",    price: 500,  image: "images/hebu all in 1 powerbank.jpg" },
+            { id: 7,  name: "power bank hp-A18",           price: 500,  image: "images/power bank hp-A18.jpg" },
+            { id: 8,  name: "redmi A7 pro",                price: 500,  image: "images/readme A7 pro.jpg" },
+            { id: 9,  name: "redmi note 17",               price: 500,  image: "images/readmi note 17.jpg" },
+            { id: 10, name: "redmi note 17 (2)",           price: 500,  image: "images/readmi note 17 (2).jpg" },
+            { id: 11, name: "65w pd power adapter",        price: 500,  image: "images/65wpd powered adapter.jpg" },
+            { id: 12, name: "earpods lightning connector", price: 600,  image: "images/earpods lightning connectors.jpg" }
+        ];
+
+        let cart = [];
+
+        function displayProducts(list) {
+            const container = document.getElementById("product-list");
+
+            if (list.length === 0) {
+                container.innerHTML = '<p class="no-results">no products found</p>';
+                return;
+            }
+
+            container.innerHTML = list.map(p => `
+                <div class="product">
+                    <img src="${p.image}" alt="${p.name}">
+                    <h3>${p.name}</h3>
+                    <div class="price">Ksh ${p.price}</div>
+                    <button onclick="addToCart(${p.id})">add to cart</button>
+                </div>
+            `).join("");
+        }
+
+        function searchProducts() {
+            const query = document.getElementById("search").value.toLowerCase().trim();
+            displayProducts(products.filter(p => p.name.toLowerCase().includes(query)));
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                cart.push(product);
+                renderCart();
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const items = document.getElementById("cart-items");
+            const total = cart.reduce((sum, p) => sum + p.price, 0);
+
+            document.getElementById("cart-count").textContent = cart.length;
+            document.getElementById("cart-total").textContent = total;
+
+            if (cart.length === 0) {
+                items.innerHTML = '<p class="empty">you have not purchased anything</p>';
+                return;
+            }
+
+            items.innerHTML = cart.map((p, i) => `
+                <div class="cart-item">
+                    <span>${p.name}</span>
+                    <span>Ksh ${p.price}</span>
+                    <button onclick="removeFromCart(${i})">remove</button>
+                </div>
+            `).join("");
+        }
+
+        function showCart() {
+            document.getElementById("cart-section").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty.");
+                return;
+            }
+            alert("Thank you! We will contact you to confirm your order.");
+            cart = [];
+            renderCart();
+        }
+
+        displayProducts(products);
+    </script>
+</body>
+</html>
